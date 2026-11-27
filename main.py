@@ -7,7 +7,7 @@ import sys
 bakery_name = None
 lvl = 1
 days = 0
-menu = ["Bread"]
+menu = ["bread"]
 baking_prices = [100]
 Money = 100
 income = 0
@@ -68,6 +68,7 @@ def increment_day():
     global days
     days += 1
     print("Entering Day " + str(days) + ".")
+
 def process_actions():
     global actions
     global money
@@ -113,11 +114,13 @@ def veiw_inv():
         process_actions()
     else:
         crash()
+
 def crash():
     print("ERR Game crashing")
     time.sleep(1.1)
     clear_screen()
     sys.exit(0)
+
 def bake(good):
     global menu
     global baking_idx
@@ -133,6 +136,7 @@ def bake(good):
         else:
             print(f"Oops! Failed to bake {good}")
         veiw_inv()
-        
+    else:
+        crash()
 # add main func:
 main()
